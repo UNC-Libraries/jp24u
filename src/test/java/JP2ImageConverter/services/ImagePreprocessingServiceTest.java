@@ -139,10 +139,6 @@ public class ImagePreprocessingServiceTest {
         }
     }
 
-    private void assertContains(String expected, String actual) {
-        assertTrue(actual.contains(expected), "Expected string '" + expected + "' not found: " + actual);
-    }
-
     @Test
     public void testFlattenSetColorspaceConvertToTifWithIm() throws Exception {
         try (MockedStatic<CommandUtility> mockedStatic = Mockito.mockStatic(CommandUtility.class)) {
