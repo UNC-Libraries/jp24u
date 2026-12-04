@@ -133,14 +133,14 @@ public class KakaduService {
 
     /**
      * Extract metadata from files of formats supported by metadata-extractor.
-     * Return an empty collection for unsupported types (JP2, PICT, PPM)
+     * Return an empty collection for unsupported types (JP2, JPF, PICT, PPM)
      * @param fileName an image file
      * @param sourceFormat file extension/mimetype override
      * @return imageMetadata
      */
     protected Map<String, String> extractMetadata(String fileName, String sourceFormat) throws Exception {
         String extension = sourceFormat.isEmpty() ? FilenameUtils.getExtension(fileName).toLowerCase() : sourceFormat;
-        if (extension.equals("jp2") || extension.equals("pct") || extension.equals("ppm")) {
+        if (extension.equals("jp2") || extension.equals("jpf") || extension.equals("pct") || extension.equals("ppm")) {
             return Collections.emptyMap();
         }
         return colorFieldsService.extractMetadataFields(fileName);
